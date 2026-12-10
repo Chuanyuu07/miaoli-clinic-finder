@@ -1,0 +1,1 @@
+"""Miaoli Clinic Finder application."""

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b58"><title>苗栗市市民診所搜尋系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>body{font-family:'Noto Sans TC',sans-serif;background:#f5f7f1;color:#17352e}.pill:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d58a36;outline-offset:2px}.card{box-shadow:0 5px 20px #17352e12}</style>
+</head>
+<body>
+<header class="bg-[#176b58] text-white"><div class="max-w-6xl mx-auto px-4 py-5"><p class="text-sm opacity-80">MIAOLI CLINIC FINDER</p><h1 class="text-2xl sm:text-3xl font-black mt-1">苗栗市市民診所搜尋系統</h1><p class="mt-2 text-sm">找診所、看門診時間與疫苗資訊</p></div></header>
+<main class="max-w-6xl mx-auto px-3 sm:px-4 py-5">
+  <nav class="grid grid-cols-2 gap-2 mb-5" aria-label="主要分頁"><button id="clinicTab" class="rounded-xl bg-white text-[#176b58] font-bold p-3 shadow" aria-selected="true">🏥 診所與掛號費補助搜尋</button><button id="vaccineTab" class="rounded-xl bg-white/70 text-[#176b58] font-bold p-3" aria-selected="false">💉 公費與自費疫苗查詢</button></nav>
+  <section id="clinicPanel"><div class="bg-white rounded-2xl p-4 sm:p-5 card">
+    <label for="search" class="font-bold block mb-2">搜尋診所、科別或路名</label><div class="flex flex-col sm:flex-row gap-2"><input id="search" class="border rounded-xl p-3 flex-1 text-base" placeholder="例如：中正路、耳鼻喉科、診所名稱"><select id="sort" class="border rounded-xl p-3"><option value="rating">評分高到低</option><option value="open">營業中優先</option></select></div>
+    <div id="specialties" class="flex gap-2 overflow-x-auto py-3"></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-1" id="filters"></div>
+  </div><aside id="subsidyInfo" class="hidden mt-3 rounded-2xl bg-amber-100 border border-amber-300 p-4"><h2 class="font-black text-lg">掛號費補助提醒</h2><p class="mt-1">醫院不適用，限特約診所與衛生所；每人每年上限 1,000 元。仍須自付健保部分負擔及藥品部分負擔，並非完全免費。</p></aside>
+  <p id="resultCount" class="font-bold my-4" aria-live="polite"></p><div id="clinicList" class="grid gap-3 sm:grid-cols-2"></div></section>
+  <section id="vaccinePanel" class="hidden"><div id="vaccineContent" class="grid gap-3"></div></section>
+</main><footer class="text-center text-sm text-slate-600 p-6">營業時間與疫苗供應可能異動，出發前請先電話確認。</footer>
+<script src="/static/app.js?v=20261210-search" defer></script></body></html>
